@@ -35,6 +35,8 @@ POST /register crea un aspirante. POST /login devuelve una sesión Bearer. GET /
 
 ## Android y verificación
 
+[Descargar el APK de depuración](https://github.com/casper11244/app-inicia/raw/refs/heads/entrega-final/distribucion/IINICIA-final.apk). Requiere la API local en el puerto 3411 y el emulador Android.
+
 Abre android en Android Studio. Desde esa carpeta ejecuta:
 
 ```bash
