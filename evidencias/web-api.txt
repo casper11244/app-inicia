@@ -1,0 +1,1 @@
+PASS web + API: registro, sesión, permisos, matrícula repetible, consulta de curso y cierre de sesión.

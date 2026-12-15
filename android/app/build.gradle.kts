@@ -7,6 +7,7 @@ plugins {
 android {
     namespace = "org.iinicia.campus"
     compileSdk = 36
+    buildToolsVersion = "36.0.0"
     defaultConfig {
         applicationId = "org.iinicia.campus"
         minSdk = 24
@@ -14,8 +15,14 @@ android {
         versionCode = 1
         versionName = "0.1"
     }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
     buildFeatures { compose = true }
 }
+
+kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 
 dependencies {
     implementation(platform("androidx.compose:compose-bom:2025.06.01"))
