@@ -1,0 +1,16 @@
+body { --campus-bg:#080c19; --campus-ink:#eff5ff; --campus-accent:#52f5dc; }
+.navbar.fixed-top, #page-footer {
+  background:linear-gradient(110deg,#080c19,#18294a) !important;
+  color:var(--campus-ink);
+  border-bottom:1px solid #52f5dc;
+  box-shadow:0 3px 22px #52f5dc29;
+}
+.navbar.fixed-top .navbar-brand, .navbar.fixed-top .nav-link,
+.navbar.fixed-top .usermenu .dropdown-toggle { color:var(--campus-ink) !important; }
+.navbar.fixed-top .nav-link:hover, .navbar.fixed-top .nav-link.active {
+  background:#142037 !important;
+  color:var(--campus-accent) !important;
+}
+.btn-primary { background:#4936ac; border-color:#4936ac; border-radius:14px; }
+#page-header h1 { letter-spacing:-.035em; }
+#page { background:linear-gradient(130deg,#e6f9f6,#f3f0ff); }

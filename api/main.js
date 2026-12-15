@@ -7,6 +7,9 @@ const campus = createCampus();
 const token = authorization => authorization?.match(/^Bearer (\S+)$/i)?.[1];
 
 class CampusController {
+  group(auth) { return campus.group(token(auth)); }
+  assign(auth,id,body) { return campus.assign(token(auth),id,body?.role); }
+  enter(auth,id) { return campus.enter(token(auth),id); }
   health() { return { status: 'ok' }; }
   register(body) { return campus.register(body); }
   login(body) { return campus.login(body); }
@@ -18,6 +21,9 @@ class CampusController {
 }
 
 const routes = [
+  [Get('group'), 'group', Headers('authorization')],
+  [Post('applicants/:id/role'), 'assign', Headers('authorization'), Param('id'), Body()],
+  [Post('courses/:id/enter'), 'enter', Headers('authorization'), Param('id')],
   [Get('health'), 'health'],
   [Post('register'), 'register', Body()],
   [Post('login'), 'login', Body()],

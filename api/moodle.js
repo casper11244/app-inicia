@@ -1,6 +1,7 @@
 export function moodleClient({ baseUrl, token, fetcher = fetch }) {
  const endpoint = new URL('webservice/rest/server.php', baseUrl.replace(/\/?$/, '/'));
- if (endpoint.protocol !== 'https:' || endpoint.username || endpoint.password) {
+ const local = endpoint.protocol === 'http:' && endpoint.hostname === '127.0.0.1';
+ if ((!local && endpoint.protocol !== 'https:') || endpoint.username || endpoint.password) {
   throw new Error('Configura una URL HTTPS de Moodle sin credenciales en la URL.');
  }
  return async function call(operation, fields) {
@@ -13,7 +14,7 @@ export function moodleClient({ baseUrl, token, fetcher = fetch }) {
   });
   if (!response.ok) throw new Error('Moodle rechazó la solicitud.');
   const payload = await response.json();
-  if (payload?.exception || payload?.errorcode) throw new Error('Moodle devolvió un error de servicio.');
+  if (payload?.exception || payload?.errorcode) throw new Error('Moodle: ' + payload.errorcode);
   return payload;
  };
 }

@@ -8,3 +8,4 @@ node_modules/
 **/build/
 local.properties
 .idea/
+.kotlin/

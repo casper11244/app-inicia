@@ -1,0 +1,12 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+75eb02dd2b3a869e8a44d6be6bdd081b204610863ef16a6c8f19f2bc3f53daae  ../IINICIA-final.apk
+
+BUILD SUCCESSFUL in 1m 9s
+37 actionable tasks: 6 executed, 31 up-to-date

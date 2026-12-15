@@ -64,6 +64,21 @@ export function createCampus(env = process.env, fetcher = fetch) {
     return { email, password };
   }
   const pending = new Map();
+  function group(token) {
+    const user = authenticate(token);
+    if (!['admin','coordinator','teacher'].includes(user.role)) reject(403, 'Acceso restringido.');
+    if (user.role === 'teacher') return db.prepare("SELECT name FROM users WHERE role='student' ORDER BY name").all();
+    return db.prepare("SELECT id,name,email,role FROM users WHERE role!='admin' ORDER BY name").all();
+  }
+  function assign(token, id, role) {
+    admin(token);
+    if (!['teacher','coordinator','support'].includes(role)) reject(400, 'Rol inválido.');
+    const target = findId.get(id);
+    if (!target || target.role !== 'applicant' || pending.has(id) || target.moodle_id) reject(409, 'La solicitud ya fue procesada.');
+    db.prepare('UPDATE users SET role = ? WHERE id = ?').run(role,id);
+    db.prepare('DELETE FROM sessions WHERE user_id = ?').run(id);
+    return publicUser(findId.get(id));
+  }
   async function approveUser(user) {
     let moodleId = user.moodle_id;
     if (moodle) {
@@ -94,6 +109,19 @@ export function createCampus(env = process.env, fetcher = fetch) {
     return publicUser(findId.get(user.id));
   }
   return {
+    group, assign,
+    async enter(token, id) {
+      const user = authenticate(token);
+      if (!moodle || user.role !== 'student' || !user.moodle_id) reject(403, 'Se requiere matrícula activa.');
+      const course = (await this.courses(token)).find(item => String(item.id) === id);
+      if (!course) reject(403, 'Curso sin autorización.');
+      const username = 'iinicia_' + user.id.replaceAll('-', '');
+      const result = await moodle('auth_userkey_request_login_url', { 'user[username]': username });
+      const url = new URL(result.loginurl);
+      if (url.origin !== new URL(env.MOODLE_URL).origin) reject(502, 'Destino inválido.');
+      url.searchParams.set('wantsurl', course.url);
+      return { url: url.href };
+    },
     register(input) {
       const { email, password } = credentials(input);
       const name = typeof input?.name === 'string' ? input.name.trim() : '';

@@ -4,12 +4,16 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose") version "2.2.0"
 }
 
+val endpoint = providers.gradleProperty("campusApi").orElse("http://10.0.2.2:3001/").get()
+require(endpoint.matches(Regex("""https://[A-Za-z0-9.:-]+/|http://10[.]0[.]2[.]2:[0-9]+/""")))
+
 android {
     namespace = "org.iinicia.campus"
     compileSdk = 36
     buildToolsVersion = "36.0.0"
     defaultConfig {
         applicationId = "org.iinicia.campus"
+        buildConfigField("String", "API_URL", "\"$endpoint\"")
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -19,7 +23,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
 }
 
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
