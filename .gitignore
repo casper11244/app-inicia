@@ -3,3 +3,8 @@ node_modules/
 .env
 .env.local
 .idea
+*.sqlite*
+.gradle/
+**/build/
+local.properties
+.idea/
