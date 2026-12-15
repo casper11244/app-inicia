@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "workspaces": [
+    "web",
+    "api"
+  ],
+  "scripts": {
+    "web": "npm run dev -w web",
+    "api": "npm run dev -w api"
+  }
+}
